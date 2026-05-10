@@ -1,0 +1,32 @@
+# Known FOMC release dates and CPI release dates for 2026.
+# Update this file annually. The agent skips new CSP entries on
+# these dates and the configured number of days before.
+#
+# Source: federalreserve.gov calendar and bls.gov CPI schedule.
+
+fomc_2026:
+  - 2026-01-28
+  - 2026-03-18
+  - 2026-04-29
+  - 2026-06-17
+  - 2026-07-29
+  - 2026-09-16
+  - 2026-10-28
+  - 2026-12-09
+
+cpi_2026:
+  - 2026-01-13
+  - 2026-02-11
+  - 2026-03-11
+  - 2026-04-14
+  - 2026-05-13
+  - 2026-06-10
+  - 2026-07-15
+  - 2026-08-12
+  - 2026-09-10
+  - 2026-10-15
+  - 2026-11-12
+  - 2026-12-10
+
+# Note: BLS sometimes shifts CPI release dates. Verify against
+# https://www.bls.gov/schedule/news_release/cpi.htm before relying.

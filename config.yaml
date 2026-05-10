@@ -1,0 +1,75 @@
+# =====================================================================
+# Strategy configuration. All tunable parameters live here.
+# Change values and restart the agent — no code edits needed.
+# =====================================================================
+
+account:
+  paper_capital: 100000          # Reference capital, used for sizing checks
+  max_collateral_per_position: 60000  # Cap on a single CSP collateral
+  cash_buffer: 2000              # Always keep this much cash uninvested
+
+universe:
+  tickers: ["SPY", "QQQ"]        # Pick whichever pays better that morning
+  pick_rule: "best_premium_to_collateral"
+
+strategy:
+  mode: "csp"                    # csp = cash-secured-put cycle (default)
+                                 # cc  = covered-call only (auto-set after assignment)
+  dte_target: 7                  # Target days-to-expiration at entry
+  dte_min: 5                     # Acceptable range
+  dte_max: 10
+  delta_min: 0.15                # Short-strike delta range at entry
+  delta_max: 0.20
+  min_credit: 1.10               # Per share, so $110 per contract
+  profit_take_dollars: 90        # Close when realized profit >= $90 per contract
+  expire_delta_threshold: 0.05   # If delta < this with <1 DTE left, let it expire
+  hard_stop_multiple: 2.0        # Close immediately if loss exceeds 2x credit
+  defensive_close_dte: 1         # By 1 DTE, force a decision: expire, close, or assign
+  # Roll evaluation
+  roll_only_for_credit: true
+  roll_strike_no_higher: true    # Never roll up; same or lower strike only
+  # Liquidity filters
+  min_open_interest: 500
+  max_bid_ask_spread: 0.10       # In dollars
+  # Order entry
+  entry_window_start: "09:45"    # ET — local session times
+  entry_window_end: "11:00"
+  limit_order_strategy: "mid"    # Mid of bid-ask, with adjustment
+  max_order_attempts: 3
+  order_adjust_increment: 0.02   # Walk price by $0.02 per retry
+
+assignment:
+  # When assigned, agent flips to CC mode on the assigned ticker.
+  # Strict rule: never sell a CC at a strike below cost basis.
+  cc_strike_min_above_cost: 0.0  # Strike must be >= cost basis (0.0 = at-or-above)
+  cc_min_credit: 0.30            # Per share — $30 per contract minimum
+  cc_dte_target: 7
+  cc_delta_max: 0.30             # Don't go too aggressive on the call side either
+  no_new_csp_when_assigned: true # Hard rule per user spec
+
+guards:
+  one_entry_per_day: true
+  skip_fomc_week: true           # Block new entries during FOMC release week
+  skip_cpi_week: true            # Block new entries during CPI release week
+  fomc_cpi_blackout_days: 2      # Skip 2 calendar days before each event
+
+monitoring:
+  poll_interval_seconds: 300     # 5 minutes during market hours
+  market_open_et: "09:30"
+  market_close_et: "16:00"
+  end_of_day_summary_et: "16:15"
+
+reporting:
+  weekly_target: 500             # Telegram-style alerts will compare against this
+  monthly_target_low: 1800
+  monthly_target_high: 2000
+  log_file: "logs/agent.log"
+  journal_db: "data/journal.sqlite"
+  positions_state: "data/positions.json"
+
+notifications:
+  console: true
+  log_file: true
+  telegram_enabled: false
+  telegram_bot_token: ""         # Add later when ready
+  telegram_chat_id: ""

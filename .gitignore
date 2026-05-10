@@ -1,0 +1,29 @@
+# Secrets
+.env
+*.env.local
+
+# Data and logs
+data/*.sqlite
+data/*.json
+logs/*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
